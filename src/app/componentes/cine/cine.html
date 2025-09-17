@@ -1,0 +1,53 @@
+<br>
+<hr>
+<h1>{{titulo}}</h1>
+
+<p>
+    Elige el color:
+    <input type="color" [(ngModel)]="color" />
+</p>
+
+<ul>
+
+    @for (pelicula of peliculas; track pelicula.titulo; let indice = $index) {
+        <li>{{pelicula.titulo}} 
+            ({{pelicula.anio}}) - 
+           <span [ngStyle] = "{
+            'background-color': color,
+           }">
+            {{pelicula.director}}
+            </span> - 
+            {{pelicula.plataforma}}
+            
+            <button (click) = "borrarPeli(indice)">Borrar</button>
+        
+        </li>
+    }
+
+</ul>
+
+<h1> Formulario y two way data binding en Angular</h1>
+
+<input type = "text" [(ngModel)]="mi_pelicula" 
+                                (focus)="haciendoFoco()"
+                                (blur)="saliendodelFoco()"
+                                (keyup)="pulsandoTeclas($event)"
+                                />
+<button (click)="showPelicula()">Mostrar Pelicula</button>
+<button (click)="addPelicula()">Agregar Pelicula</button>
+
+
+<p>
+    Mi pelicula es:
+<strong> {{mi_pelicula}} </strong>
+
+</p>
+//agregar un elemto en la vista principal
+<h3>Listado de pelis simples:</h3>
+<ul>
+
+    @for (pelicula of pelisSinDatos; track pelicula) {
+        <li>{{pelicula}}</li>
+    }
+
+</ul>

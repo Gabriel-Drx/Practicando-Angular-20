@@ -1,0 +1,28 @@
+<h1>Componentes en Angular</h1>
+<h1>{{nombre}}</h1>
+<p>Mi producto es una laptop</p>
+<p>de marca {{marca}}</p>
+<p>{{descripcion}}</p>
+<strong>{{precio}} $</strong>
+
+
+<!--//codigo para ocultar algo en tu web -->
+<br>
+<button (click)="cambiarNombre()">Cambiar nombre del producto</button>
+
+<br>
+@if(mostrar_peliculas == true){
+    <button (click)="ocultarPeliculas(false)">Ocultar componente de pelicula</button>
+} @else {
+    <button (click)="ocultarPeliculas(true)">Mostrar componente de pelicula</button>
+}
+
+
+@if(mostrar_peliculas == true){
+
+
+    <app-pelicula></app-pelicula>
+}
+
+
+

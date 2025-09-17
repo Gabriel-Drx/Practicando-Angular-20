@@ -1,0 +1,91 @@
+<h1>Plantillas en angular</h1>
+
+<p>{{web}}</p> 
+
+<a [href]="web"
+[class.existe] ="redirigir"
+target="_blank">Ir a Youtube</a>
+
+<h2>Estructuras para control de flujo</h2>
+
+@if(redirigir == true){
+
+    <p>El enlace a {{web}} es correcto</p>
+} @else {
+    <p>El enlace no va a funcionar</p>
+}
+<button (click)="cambioRedireccion()">Modificar enlace </button>
+
+<h3>Marcas de padel</h3>
+<ul>
+    @for (marca of marcasPadel; track marca.id; 
+    let indice = $index, contador = $count, 
+    par = $even, impar = $odd) {
+        <li>{{marca.nombre}} {{contador}} </li>
+    } @empty {
+
+        <li>El listado esta vacio completamente</li>
+
+    }
+
+</ul>
+<!--
+@if (usuario.rol == "admin"){
+    <app-venta></app-venta>
+}
+    -->
+
+@switch (usuario.rol){
+
+    @case ("admin"){
+        <app-venta></app-venta>
+    }
+
+    @case ("user"){
+     <p>Eres un usuario normal</p>
+    }
+
+    @default {
+        <p>Eres un usuario invitado</p>
+    }
+} 
+<h3>Mas cosas de las Plantillas</h3>
+
+<ng-container >
+
+    <h1>Esto esta en un contenedor de Angular</h1>
+
+</ng-container>
+
+@let pais = "Peru" + (7 + 7);
+
+@let saludo = "Saludos desde Lima " + pais;
+
+{{saludo}}
+
+<!--
+@defer () {
+
+    <app-producto></app-producto>
+} @placeholder {
+
+    <p>Se esta cargando el componente de producto</p>
+}
+-->
+
+
+<h1>Tuberias Angular</h1>
+
+{{"El cielo esta enladrillado quien lo desenladrillara" | cambiaLetras }}
+
+<br>
+
+{{fecha | date: "dd/MM/yyyy"}}
+
+<br>
+
+{{web | lowercase}}
+
+
+
+

@@ -1,0 +1,60 @@
+
+
+<h1>Formularios reactivos en Angular</h1>
+
+
+<form   [formGroup]="formulario" (ngSubmit)="onSubmit()">
+
+    <div    class="field">
+        <label form="nombre">Nombre: </label><br>
+        <input type="text" id="nombre" formControlName="nombre" />
+
+        <div *ngIf="formulario.get('nombre')?.invalid && formulario.get('nombre')?.touched">
+                <span *ngIf="formulario.get('nombre')?.errors?.['required']">El nombre es requerido.</span>
+                <span *ngIf="formulario.get('nombre')?.errors?.['minlength']">El nombre debe tener al menos 3 caracteres.</span>
+                <span *ngIf="formulario.get('nombre')?.errors?.['maxlength']">El nombre no puede tener más de 100 caracteres.</span>
+            </div>
+
+    </div>
+
+      <div    class="field">
+        <label form="email">Email: </label><br>
+        <input type="email" id="email" formControlName="email" />
+
+        <div *ngIf="formulario.get('email')?.invalid && formulario.get('email')?.touched">
+                <span *ngIf="formulario.get('email')?.errors?.['required']">El email es requerido.</span>
+                <span *ngIf="formulario.get('email')?.errors?.['email']">El email no es válido.</span>
+            </div>
+
+    </div>
+
+      <div    class="field">
+        <label form="edad">Edad: </label><br>
+        <input type="text" id="edad" formControlName="edad" />
+
+        <div *ngIf="formulario.get('edad')?.invalid && formulario.get('edad')?.touched">
+                <span *ngIf="formulario.get('edad')?.errors?.['required']">La edad es requerida.</span>
+                <span *ngIf="formulario.get('edad')?.errors?.['min']">La edad debe ser mayor de 0.</span>
+            </div>
+
+    </div>
+                
+      <div    class="field">
+        <label form="password">Contraseña: </label> <br>
+        <input type="password" id="password" formControlName="password" />
+
+        <div *ngIf="formulario.get('password')?.invalid && formulario.get('password')?.touched">
+                <span *ngIf="formulario.get('password')?.errors?.['required']">La contraseña es requerida.</span>
+                <span *ngIf="formulario.get('password')?.errors?.['minlength']">La contraseña debe tener al menos 6 caracteres.</span>
+                <span *ngIf="formulario.get('password')?.errors?.['maxlength']">La contraseña no puede tener más de 100 caracteres.</span>
+            </div>
+
+    </div>
+
+   
+
+    <button type="submit" [disabled]="formulario.invalid" >
+        Enviar
+    </button>
+
+</form>

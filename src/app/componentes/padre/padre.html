@@ -1,0 +1,26 @@
+<hr>
+
+
+<h1>Soy el componente Padre</h1>
+
+
+<p>Soy un componente que contiene otro componen y ese es mi hijo</p>
+
+
+<p>Te presento a mi hijo: </p>
+
+{{saludoRecibido}}
+
+<app-hijo [elNombreDeMiPapa]="nombredelPadre"
+
+    (saludoDelHijo)="recibirSaludo($event)"
+></app-hijo>
+
+
+<!--
+Tipos de atributos html en Angular
+<section id=""  class="" [conBinding]="" (evento)="" [(combinado)]="" *ngIf *ngFor [ngClass]>
+
+contenido
+</section>
+-->

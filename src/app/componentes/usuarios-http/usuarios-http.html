@@ -1,0 +1,34 @@
+<h1>Peticion HTTP por post</h1>
+
+<button (click)="guardarUsuario()"> Crear usuario de prueba</button>
+
+
+
+<p>usuarios-http works!</p>
+
+<input type="text" [(ngModel)]="userId" (keyup)="buscarUsuario()" /> 
+
+
+<p>Datos del usuario</p>
+<p>{{usuarioIndividual?.first_name}} {{usuarioIndividual?.last_name}}</p>
+<p> <img src="{{usuarioIndividual?.avatar}}" /></p>
+
+<br>
+
+<hr>
+
+
+<h1>Listado de usuarios</h1>
+<ul>
+
+
+    @for (usuario of listUser?.data; track usuario.id) {
+    <li>
+        {{ usuario.first_name + " " + usuario.last_name}}
+
+        <img [src]="usuario.avatar" />
+
+    </li>
+
+}
+</ul>
